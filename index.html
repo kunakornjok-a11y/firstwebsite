@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joke Mhoo Marching Band Equipment - ร้านจำหน่ายเครื่องดนตรีวงโยธวาทิตระดับพรีเมียม</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+        }
+        /* ซ่อน Scrollbar ของตระกร้าสินค้าแบบ Off-canvas */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="bg-slate-900 text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold tracking-wider text-amber-500 flex items-center gap-2">
+                        <i class="fa-solid fa-drum"></i> JM MARCHING
+                    </span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 text-sm font-medium">
+                    <a href="#hero" class="hover:text-amber-400 transition-colors py-2">หน้าแรก</a>
+                    <a href="#about" class="hover:text-amber-400 transition-colors py-2">เกี่ยวกับเรา</a>
+                    <a href="#products" class="hover:text-amber-400 transition-colors py-2">สินค้าของเรา</a>
+                    <a href="#contact" class="hover:text-amber-400 transition-colors py-2">ติดต่อสอบถาม</a>
+                </div>
+
+                <!-- Right Menu: Cart & Search -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleCart()" class="relative p-2 text-gray-300 hover:text-amber-400 transition-colors focus:outline-none">
+                        <i class="fa-solid fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-amber-500 text-slate-950 text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-300 hover:text-amber-400 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div class="hidden md:hidden bg-slate-800 px-2 pt-2 pb-4 space-y-1 shadow-inner" id="mobile-menu">
+            <a href="#hero" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-slate-700 hover:text-amber-400 transition-colors">หน้าแรก</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-slate-700 hover:text-amber-400 transition-colors">เกี่ยวกับเรา</a>
+            <a href="#products" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-slate-700 hover:text-amber-400 transition-colors">สินค้าของเรา</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-slate-700 hover:text-amber-400 transition-colors">ติดต่อสอบถาม</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="hero" class="relative bg-slate-950 text-white min-h-[70vh] flex items-center overflow-hidden">
+        <!-- Background Overlay / Decorative Shapes -->
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/90 to-transparent z-10"></div>
+        <div class="absolute inset-0 opacity-40 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=1920&q=80');"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 w-full py-20">
+            <div class="max-w-2xl">
+                <span class="text-amber-500 font-semibold tracking-widest uppercase text-sm block mb-2">ผู้นำเข้าเครื่องดนตรีระดับโลก</span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                    ปลุกพลังเสียงสะกดทุกสายตา ด้วยเครื่องโยธวาทิตเกรดพรีเมียม
+                </h1>
+                <p class="text-gray-300 text-lg mb-8">
+                    เราคัดสรรเครื่องลมทองเหลือง เครื่องลมไม้ และเครื่องกระทบสำหรับวงโยธวาทิต (Marching Band) จากแบรนด์ชั้นนำทั่วโลก มั่นใจได้ในคุณภาพเสียงและความทนทาน
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#products" class="bg-amber-500 text-slate-950 font-bold px-8 py-4 rounded-lg shadow-lg hover:bg-amber-400 transition-all text-center flex items-center justify-center gap-2">
+                        เลือกซื้อสินค้า <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#contact" class="border border-white/30 hover:border-white text-white px-8 py-4 rounded-lg transition-all text-center flex items-center justify-center gap-2">
+                        ติดต่อขอใบเสนอราคา <i class="fa-solid fa-file-invoice"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PROMOTION/FEATURES SECTION -->
+    <section class="py-12 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="flex items-center gap-4 p-4 rounded-xl hover:bg-amber-50/50 transition-colors">
+                    <div class="bg-amber-100 text-amber-600 p-4 rounded-full">
+                        <i class="fa-solid fa-award text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg">ของแท้ 100% จากแบรนด์ระดับสากล</h3>
+                        <p class="text-gray-500 text-sm">เครื่องดนตรีนำเข้าทุกชิ้นมีใบรับประกันคุณภาพ</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 p-4 rounded-xl hover:bg-amber-50/50 transition-colors">
+                    <div class="bg-amber-100 text-amber-600 p-4 rounded-full">
+                        <i class="fa-solid fa-wrench text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg">บริการดูแลหลังการขาย</h3>
+                        <p class="text-gray-500 text-sm">รับดูแล ปรับตั้งเสียง และซ่อมบำรุงโดยช่างผู้เชี่ยวชาญ</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 p-4 rounded-xl hover:bg-amber-50/50 transition-colors">
+                    <div class="bg-amber-100 text-amber-600 p-4 rounded-full">
+                        <i class="fa-solid fa-truck-fast text-2xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg">ส่งตรงถึงสถานศึกษาทั่วประเทศ</h3>
+                        <p class="text-gray-500 text-sm">มีบริการจัดส่งและทดสอบระบบเครื่องเสียงฟรี</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <div class="absolute -top-4 -left-4 w-72 h-72 bg-amber-500/10 rounded-3xl -z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=800&q=80" alt="[วงโยธวาทิตแสดงอย่างยิ่งใหญ่]" class="rounded-2xl shadow-xl w-full object-cover h-[450px]" onerror="this.src='https://placehold.co/800x450?text=Marching+Band'">
+                    <div class="absolute bottom-6 right-6 bg-slate-900 text-white p-6 rounded-xl shadow-lg max-w-xs border-l-4 border-amber-500">
+                        <p class="text-2xl font-bold text-amber-500">10+ ปี</p>
+                        <p class="text-sm text-gray-300">แห่งความไว้วางใจจากสถาบันการศึกษาและหน่วยงานต่าง ๆ ทั่วไทย</p>
+                    </div>
+                </div>
+                <div>
+                    <span class="text-amber-500 font-bold uppercase tracking-wider text-sm block mb-2">เกี่ยวกับเรา</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-6">ผู้เชี่ยวชาญด้านอุปกรณ์และเครื่องดนตรีวงโยธวาทิตครบวงจร</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        เราคือผู้นำเข้าและจัดจำหน่ายเครื่องดนตรีสำหรับวงโยธวาทิต (Marching Band) และวงดุริยางค์ทุกประเภท ไม่ว่าจะเป็นเครื่องลมทองเหลือง (Brass), เครื่องลมไม้ (Woodwinds), และเครื่องกระทบระดับคอนเสิร์ต (Marching Percussion) เราให้ความใส่ใจในทุกรายละเอียดเพื่อส่งมอบเสียงที่ทรงพลัง ทรงคุณค่า และพร้อมเคียงข้างทุกการแสดงของน้อง ๆ
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+                            <span class="text-slate-700">มีบริการให้คำปรึกษาและออกแบบเซ็ตเครื่องดนตรีตามงบประมาณของสถานศึกษา</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+                            <span class="text-slate-700">รับผลิตและสั่งทำเครื่องดนตรีสเปกพิเศษ แข็งแรงทนทานต่องานกลางแจ้ง</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i>
+                            <span class="text-slate-700">จัดหาสายสะพาย (Harness) และเคสกันกระแทกคุณภาพระดับโลก</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section id="products" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-amber-500 font-bold uppercase tracking-wider text-sm block mb-2">แคตตาล็อกสินค้า</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4">เลือกช้อปเครื่องดนตรีตามหมวดหมู่</h2>
+                <p class="text-gray-500">ค้นพบเครื่องดนตรีโยธวาทิตคุณภาพสูงจากแบรนด์ระดับโลก เลือกซื้อเพื่อเพิ่มพลังการแสดงให้กับวงของคุณ</p>
+                
+                <!-- Category Filters (Interactive) -->
+                <div class="flex flex-wrap justify-center gap-2 mt-8">
+                    <button onclick="filterCategory('all')" id="btn-all" class="cat-btn px-6 py-2.5 rounded-full text-sm font-semibold bg-amber-500 text-slate-950 transition-all shadow-sm">
+                        ทั้งหมด
+                    </button>
+                    <button onclick="filterCategory('brass')" id="btn-brass" class="cat-btn px-6 py-2.5 rounded-full text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all">
+                        เครื่องลมทองเหลือง (Brass)
+                    </button>
+                    <button onclick="filterCategory('woodwind')" id="btn-woodwind" class="cat-btn px-6 py-2.5 rounded-full text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all">
+                        เครื่องลมไม้ (Woodwind)
+                    </button>
+                    <button onclick="filterCategory('percussion')" id="btn-percussion" class="cat-btn px-6 py-2.5 rounded-full text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all">
+                        เครื่องกระทบ (Percussion)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="product-grid">
+                <!-- Products will be generated dynamically by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE CONTACT & FAQS SECTION -->
+    <section id="contact" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <!-- Decoration background -->
+        <div class="absolute -right-24 -bottom-24 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute -left-24 -top-24 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Contact Info & FAQ -->
+                <div>
+                    <span class="text-amber-500 font-bold uppercase tracking-wider text-sm block mb-2">สอบถามเพิ่มเติม</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mb-6">เริ่มสร้างวงดนตรีของคุณในระดับโปร</h2>
+                    <p class="text-gray-300 mb-8">
+                        หากท่านต้องการขอใบเสนอราคาสำหรับโรงเรียน หน่วยงานรัฐ หรือต้องการปรึกษารุ่นและจำนวนเครื่องดนตรีที่เหมาะสม สามารถส่งข้อมูลถึงทีมงานผู้เชี่ยวชาญของเราได้ทันที
+                    </p>
+
+                    <!-- FAQS Accordion (Interactive) -->
+                    <div class="space-y-4 mb-8">
+                        <div class="bg-slate-800 rounded-lg p-4 cursor-pointer" onclick="toggleFaq(1)">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-semibold text-amber-400">มีบริการผ่อนชำระ หรือวางบิลของโรงเรียนหรือไม่?</h4>
+                                <i class="fa-solid fa-chevron-down text-gray-400 transition-transform" id="faq-icon-1"></i>
+                            </div>
+                            <p class="text-gray-300 text-sm mt-3 hidden" id="faq-ans-1">
+                                ใช่ครับ! เรามีบริการจัดซื้อจัดจ้างผ่านระบบราชการ (e-GP) สำหรับโรงเรียนและสถาบันการศึกษา พร้อมทั้งยินดีให้คำปรึกษาเรื่องการจัดเตรียมงบประมาณและคุณสมบัติสินค้า (Spec)
+                            </p>
+                        </div>
+                        <div class="bg-slate-800 rounded-lg p-4 cursor-pointer" onclick="toggleFaq(2)">
+                            <div class="flex justify-between items-center">
+                                <h4 class="font-semibold text-amber-400">การรับประกันและการดูแลรักษามีเงื่อนไขอย่างไร?</h4>
+                                <i class="fa-solid fa-chevron-down text-gray-400 transition-transform" id="faq-icon-2"></i>
+                            </div>
+                            <p class="text-gray-300 text-sm mt-3 hidden" id="faq-ans-2">
+                                เครื่องดนตรีทุกชิ้นได้รับการรับประกันนาน 1-2 ปีเต็ม โดยครอบคลุมปัญหาด้านโครงสร้างเสียง กลไก และวัสดุชำรุด พร้อมบริการตรวจเช็กและปรับแต่งเสียงฟรีปีละ 2 ครั้ง
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-gray-300">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-location-dot text-amber-500 w-5"></i>
+                            <span>123 ถนนวงโยธวาทิต แขวงดุริยางค์ เขตเครื่องลม กรุงเทพฯ 10110</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-amber-500 w-5"></i>
+                            <span>02-123-4567, 089-765-4321</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-amber-500 w-5"></i>
+                            <span>kunakorn.jok@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form (Interactive) -->
+                <div class="bg-white text-slate-900 rounded-2xl p-8 shadow-xl">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane text-amber-500"></i> ส่งข้อความหาเรา
+                    </h3>
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">ชื่อผู้ติดต่อ / ชื่อโรงเรียน *</label>
+                            <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="เช่น อาจารย์สมชาย / โรงเรียนดนตรีวิทยา">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">อีเมลติดต่อ *</label>
+                                <input type="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="example@email.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">เบอร์โทรศัพท์ *</label>
+                                <input type="tel" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="08x-xxxxxxx">
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">รายละเอียดเครื่องดนตรีที่ต้องการ หรือข้อความเพิ่มเติม</label>
+                            <textarea rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:outline-none" placeholder="บอกสิ่งที่ท่านต้องการให้เราช่วยดูแล..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-lg transition-colors flex items-center justify-center gap-2">
+                            ส่งใบเสนอราคา / ข้อความ <i class="fa-solid fa-paper-plane text-sm"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER SECTION (Developer Credit is here) -->
+    <footer class="bg-slate-950 text-gray-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <!-- Info & Credits -->
+                <div class="text-center md:text-left">
+                    <span class="text-xl font-bold tracking-wider text-amber-500 block mb-2">JM MARCHING BAND SHOP</span>
+                    <p class="text-sm">© 2026 JM Marching Shop. All rights reserved. </p>
+                    <p class="text-xs mt-1 text-amber-500/70">
+                        ออกแบบและพัฒนาเว็บไซต์โดย: <span class="font-bold text-amber-400">Joke Mhoo</span>
+                    </p>
+                </div>
+                <!-- Social media -->
+                <div class="flex gap-4">
+                    <a href="#" class="h-10 w-10 bg-slate-800 hover:bg-amber-500 hover:text-slate-950 transition-colors rounded-full flex items-center justify-center text-white">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="h-10 w-10 bg-slate-800 hover:bg-amber-500 hover:text-slate-950 transition-colors rounded-full flex items-center justify-center text-white">
+                        <i class="fa-brands fa-line"></i>
+                    </a>
+                    <a href="#" class="h-10 w-10 bg-slate-800 hover:bg-amber-500 hover:text-slate-950 transition-colors rounded-full flex items-center justify-center text-white">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE PRODUCT DETAIL MODAL -->
+    <div id="product-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <!-- Modal Overlay -->
+            <div class="fixed inset-0 bg-slate-900/70 transition-opacity" aria-hidden="true" onclick="closeModal()"></div>
+
+            <!-- Trick to center modal content in desktop -->
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+            <!-- Modal Content Panel -->
+            <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full">
+                <div class="relative">
+                    <!-- Close Button -->
+                    <button onclick="closeModal()" class="absolute top-4 right-4 bg-slate-100 hover:bg-slate-200 text-slate-800 h-10 w-10 rounded-full flex items-center justify-center transition-all z-10 focus:outline-none">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2">
+                        <!-- Image Container -->
+                        <div class="bg-gray-100 p-8 flex items-center justify-center">
+                            <img id="modal-img" src="" alt="" class="max-h-64 object-contain rounded-lg">
+                        </div>
+                        <!-- Text Content -->
+                        <div class="p-8 flex flex-col justify-between">
+                            <div>
+                                <span id="modal-cat" class="text-xs font-bold text-amber-500 tracking-wider uppercase">หมวดหมู่</span>
+                                <h3 id="modal-name" class="text-2xl font-extrabold text-slate-900 mt-1 mb-2">ชื่อเครื่องดนตรี</h3>
+                                <p id="modal-desc" class="text-gray-500 text-sm mb-4">รายละเอียดผลิตภัณฑ์...</p>
+                                <div class="space-y-2 mb-6">
+                                    <p class="text-xs text-gray-400"><i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i>ผ่านการตั้งค่าและรับรองคุณภาพโดยผู้เชี่ยวชาญ</p>
+                                    <p class="text-xs text-gray-400"><i class="fa-solid fa-circle-check text-emerald-500 mr-2"></i>จัดส่งพร้อมกล่องกันกระแทก (Hard Case)</p>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex items-baseline gap-2 mb-4">
+                                    <span class="text-2xl font-black text-amber-600" id="modal-price">฿0,000</span>
+                                    <span class="text-sm text-gray-400 line-through" id="modal-original-price">฿0,000</span>
+                                </div>
+                                <button id="modal-add-btn" class="w-full bg-slate-900 hover:bg-amber-500 hover:text-slate-950 text-white font-bold py-3 px-4 rounded-lg transition-all flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-cart-plus"></i> เพิ่มไปยังรายการสั่งซื้อ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INTERACTIVE OFF-CANVAS CART (ตระกร้าสินค้าจำลอง) -->
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <!-- Cart Header -->
+        <div class="p-6 border-b border-gray-200 flex items-center justify-between bg-slate-900 text-white">
+            <h3 class="text-lg font-bold flex items-center gap-2">
+                <i class="fa-solid fa-cart-shopping text-amber-500"></i> ตระกร้าขอใบเสนอราคา
+            </h3>
+            <button onclick="toggleCart()" class="text-gray-300 hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-4 no-scrollbar" id="cart-items-container">
+            <!-- Items added will be dynamically rendered here -->
+            <div class="text-center py-12 text-gray-400 flex flex-col items-center gap-3" id="empty-cart-message">
+                <i class="fa-solid fa-box-open text-5xl"></i>
+                <p>ยังไม่มีเครื่องดนตรีในตระกร้าขอใบเสนอราคา</p>
+            </div>
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="p-6 border-t border-gray-200 bg-slate-50">
+            <div class="flex justify-between items-center mb-4">
+                <span class="font-bold text-slate-700">ยอดรวมประเมินเบื้องต้น:</span>
+                <span class="text-2xl font-extrabold text-amber-600" id="cart-total">฿0.00</span>
+            </div>
+            <button onclick="checkoutCart()" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 px-4 rounded-lg transition-colors flex items-center justify-center gap-2">
+                <i class="fa-solid fa-file-invoice-dollar"></i> ยืนยันขอใบเสนอราคา
+            </button>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION POPUP (ใช้แทน alert แบบมาตรฐาน) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-6 py-4 rounded-xl shadow-2xl border-l-4 border-amber-500 flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-amber-500 text-xl" id="toast-icon"></i>
+        <span id="toast-msg">ข้อความแจ้งเตือน</span>
+    </div>
+
+    <!-- SUCCESS MODAL FOR CHECKOUT AND CONTACT FORM -->
+    <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-slate-900/70" onclick="closeSuccessModal()"></div>
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full relative z-10 text-center mx-4 shadow-2xl">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fa-solid fa-circle-check text-3xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900 mb-2" id="success-title">สำเร็จแล้ว!</h3>
+            <p class="text-gray-500 mb-6" id="success-body">ระบบได้รับข้อมูลของท่านเรียบร้อยแล้ว ทีมงานจะรีบติดต่อกลับภายใน 24 ชั่วโมง</p>
+            <button onclick="closeSuccessModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-4 rounded-lg transition-colors">
+                ตกลง
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT FOR DYNAMIC DATA AND INTERACTION -->
+    <script>
+        // ข้อมูลสินค้า (รวมสินค้าเก่าและสินค้าใหม่ 3 รายการ)
+        const products = [
+            {
+                id: 1,
+                name: "Marching Mellophone YMP-204",
+                category: "brass",
+                price: 52000,
+                originalPrice: 58000,
+                image: "https://lh3.googleusercontent.com/d/1_ELf8Q27hEba43df4FE1vNl3l0-jCDDw",
+                desc: "เมลโลโฟนระดับโปรสำหรับวงเมเจอร์และวงโยธวาทิตสนาม ให้เสียงที่ใสพุ่งกังวานและการคุมระดับเสียงที่สุดยอด ผลิตจากทองเหลืองเกรดนำเข้าเพื่อเสียงที่สมบูรณ์แบบที่สุด"
+            },
+            {
+                id: 2,
+                name: "Marching Snare Drum Pro-X 14\"",
+                category: "percussion",
+                price: 24500,
+                originalPrice: 28000,
+                image: "https://images.unsplash.com/photo-1524230572899-a752b3835840?auto=format&fit=crop&w=600&q=80",
+                desc: "กลองสแนร์สนามสำหรับการแข่งขันระดับประเทศ โครงสร้างเปลือกไม้เมเปิ้ล 10 ชั้น ให้เสียงคมกระชับ พลังเสียงหนาแน่นและพุ่งไกล พร้อมระบบดึงแส้ที่ลื่นไหล"
+            },
+            {
+                id: 3,
+                name: "Marching Slide Trombone YSL-354 Gold",
+                category: "brass",
+                price: 36000,
+                originalPrice: 42000,
+                image: "https://images.unsplash.com/photo-1569700537302-3e9121d18478?auto=format&fit=crop&w=600&q=80",
+                desc: "สไลด์ทรอมโบนสำหรับวงโยธวาทิตสนามและคอนเสิร์ตแบนด์ ผิวชุบทองแลคเกอร์สวยงาม สไลด์เลื่อนลื่นนิ่มนวล ทนทานต่อการบรรเลงและจัดแถวกลางแจ้ง"
+            },
+            {
+                id: 4,
+                name: "Marching Sousaphone Fiber-Glass",
+                category: "brass",
+                price: 115000,
+                originalPrice: 130000,
+                image: "https://images.unsplash.com/photo-1562159034-3f43a419b3b9?auto=format&fit=crop&w=600&q=80",
+                desc: "ซูซาโฟนแบบไฟเบอร์กลาส น้ำหนักเบาเป็นพิเศษแต่ยังให้ย่านเสียงเบสที่ต่ำแน่น ลึก และสะกดผู้ชม เหมาะสำหรับการแสดงในขบวนพาเหรดกลางแจ้งที่ใช้เวลานาน"
+            },
+            {
+                id: 5,
+                name: "Marching Clarinet MC-100 Bb",
+                category: "woodwind",
+                price: 18900,
+                originalPrice: 22000,
+                image: "https://images.unsplash.com/photo-1528143358801-4137685a41a2?auto=format&fit=crop&w=600&q=80",
+                desc: "คลาริเน็ตคีย์ Bb ออกแบบมาสำหรับวงเดินแถวโดยเฉพาะ ตัวบอดี้ทำจากวัสดุ ABS เรซิ่นที่แข็งแรง ไม่แตกง่าย ทนต่อสภาพอากาศร้อนและชื้นอย่างบ้านเรา"
+            },
+            {
+                id: 6,
+                name: "Marching Bass Drum Trio Set (18\", 20\", 22\")",
+                category: "percussion",
+                price: 48000,
+                originalPrice: 55000,
+                image: "https://images.unsplash.com/photo-1545128485-c400e7702796?auto=format&fit=crop&w=600&q=80",
+                desc: "ชุดกลองใหญ่ (Bass Drum) น้ำหนักเบาพร้อมแร็คสะพายแบบอลูมิเนียมเกรดพรีเมียม ให้ความสมดุลสูงสุด ลดอาการปวดเมื่อยไหล่และส่งพลังจังหวะเสียงเดินทัพได้อย่างพร้อมเพรียง"
+            },
+            {
+                id: 7,
+                name: "Marching Trumpet Silver-Plated YTR-200M",
+                category: "brass",
+                price: 32000,
+                originalPrice: 37000,
+                image: "https://images.unsplash.com/photo-1615115206233-ca6cf23709f3?auto=format&fit=crop&w=600&q=80",
+                desc: "ทรัมเป็ตวงโยธวาทิต ผิวชุบเงินพรีเมียม (Silver-Plated) คีย์ Bb ท่อลมออกแบบมาเพื่อพ่นพลังเสียงที่พุ่งไกล แผ่กระจายเสียงได้ดีเยี่ยมในสนามกลางแจ้ง"
+            },
+            {
+                id: 8,
+                name: "Marching Tuba Bb Heavy-Duty YBB-201M",
+                category: "brass",
+                price: 145000,
+                originalPrice: 165000,
+                image: "https://images.unsplash.com/photo-1573871666457-7c7329415cf0?auto=format&fit=crop&w=600&q=80",
+                desc: "ทูบาโยธวาทิตสนามทรงพลัง คีย์ Bb คอเป่าและโครงสร้างท่อลมปรับแต่งเป็นพิเศษเพื่อความสมดุลในการประคองถือบนบ่า ท่อลมขนาดใหญ่ให้เนื้อเสียงเบสทุ้มต่ำที่อวบอิ่มแน่นหนา"
+            },
+            {
+                id: 9,
+                name: "Marching Valve Trombone Bb YSL-354V",
+                category: "brass",
+                price: 41000,
+                originalPrice: 47000,
+                image: "https://images.unsplash.com/photo-1569700537302-3e9121d18478?auto=format&fit=crop&w=600&q=80",
+                desc: "วาล์วทรอมโบนสำหรับนักดนตรีโยธวาทิตที่ต้องการความคล่องตัวในสนาม ใช้ลูกสูบกด 3 วาล์วแทนระบบสไลด์เพื่อการเคลื่อนคีย์เสียงที่แม่นยำและรวดเร็วในยามที่ต้องแปรแถวขบวนสนาม"
+            }
+        ];
+
+        // ตัวแปรเก็บสถานะในตระกร้าสินค้า
+        let cart = [];
+
+        // แสดงผลรายการสินค้าทั้งหมดเมื่อโหลดหน้าเว็บ
+        window.onload = function() {
+            renderProducts(products);
+        }
+
+        // ฟังค์ชันสำหรับสร้างการ์ดสินค้า
+        function renderProducts(productsToRender) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            productsToRender.forEach(p => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-gray-100 flex flex-col justify-between";
+                card.innerHTML = `
+                    <div>
+                        <div class="relative overflow-hidden group bg-slate-100 h-64 flex items-center justify-center">
+                            <img src="${p.image}" alt="[${p.name}]" class="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/400x300?text=${p.name}'">
+                            <span class="absolute top-4 left-4 bg-amber-500 text-slate-950 font-bold text-xs px-2.5 py-1 rounded-full uppercase shadow">
+                                ${p.category}
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl text-slate-900 mb-2 line-clamp-1">${p.name}</h3>
+                            <p class="text-gray-500 text-sm mb-4 line-clamp-2">${p.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 border-t border-gray-50 flex items-center justify-between">
+                        <div>
+                            <span class="text-sm text-gray-400 line-through block">฿${p.originalPrice.toLocaleString()}</span>
+                            <span class="text-xl font-black text-amber-600">฿${p.price.toLocaleString()}</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="openModal(${p.id})" class="p-2.5 bg-gray-100 hover:bg-gray-200 text-slate-700 rounded-lg transition-colors" title="ดูรายละเอียด">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                            <button onclick="addToCart(${p.id})" class="bg-slate-900 hover:bg-amber-500 hover:text-slate-950 text-white font-semibold py-2 px-4 rounded-lg transition-colors flex items-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i> เพิ่มลงตระกร้า
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // คัดกรองประเภทสินค้า (Category Filters)
+        function filterCategory(cat) {
+            // อัปเดตสถานะปุ่มตัวเลือก
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.className = "cat-btn px-6 py-2.5 rounded-full text-sm font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all";
+            });
+
+            const activeBtn = document.getElementById(`btn-${cat}`);
+            if (activeBtn) {
+                activeBtn.className = "cat-btn px-6 py-2.5 rounded-full text-sm font-semibold bg-amber-500 text-slate-950 transition-all shadow-sm";
+            }
+
+            // กรองสินค้าตามหมวดหมู่
+            if (cat === 'all') {
+                renderProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === cat);
+                renderProducts(filtered);
+            }
+        }
+
+        // เมนูบนมือถือสลับการซ่อน/แสดง
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = "fa-solid fa-xmark text-xl";
+            } else {
+                menu.classList.add('hidden');
+                icon.className = "fa-solid fa-bars text-xl";
+            }
+        }
+
+        // เปิด Modal รายละเอียดสินค้า
+        function openModal(id) {
+            const p = products.find(prod => prod.id === id);
+            if (!p) return;
+
+            document.getElementById('modal-img').src = p.image;
+            document.getElementById('modal-img').alt = `[${p.name}]`;
+            document.getElementById('modal-cat').innerText = p.category === 'brass' ? 'เครื่องลมทองเหลือง (Brass)' : p.category === 'woodwind' ? 'เครื่องลมไม้ (Woodwind)' : 'เครื่องกระทบ (Percussion)';
+            document.getElementById('modal-name').innerText = p.name;
+            document.getElementById('modal-desc').innerText = p.desc;
+            document.getElementById('modal-price').innerText = `฿${p.price.toLocaleString()}`;
+            document.getElementById('modal-original-price').innerText = `฿${p.originalPrice.toLocaleString()}`;
+            
+            // ตั้งค่าปุ่มเพิ่มลงตระกร้าใน Modal
+            const addBtn = document.getElementById('modal-add-btn');
+            addBtn.onclick = function() {
+                addToCart(p.id);
+                closeModal();
+            };
+
+            document.getElementById('product-modal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden'); // ป้องกันการสกอร์หน้าจอด้านหลัง
+        }
+
+        // ปิด Modal รายละเอียดสินค้า
+        function closeModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // ฟังก์ชันควบคุมสไลเดอร์ / ตระกร้าสินค้า (Cart Drawer)
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            if (drawer.classList.contains('translate-x-full')) {
+                drawer.classList.remove('translate-x-full');
+            } else {
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // ฟังก์ชันเพิ่มสินค้าในตระกร้า
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.product.id === id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ product: product, quantity: 1 });
+            }
+
+            updateCartUI();
+            showToast(`เพิ่ม ${product.name} ลงในตระกร้าเรียบร้อย!`);
+        }
+
+        // อัปเดตหน้าตาและจำนวนของตระกร้าสินค้า
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const cartCountElement = document.getElementById('cart-count');
+            const cartTotalElement = document.getElementById('cart-total');
+            const emptyMessage = document.getElementById('empty-cart-message');
+
+            // คำนวณจำนวนชิ้นรวม
+            const totalItemsCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            if (totalItemsCount > 0) {
+                cartCountElement.innerText = totalItemsCount;
+                cartCountElement.classList.remove('hidden');
+                if (emptyMessage) emptyMessage.classList.add('hidden');
+            } else {
+                cartCountElement.classList.add('hidden');
+                cartItemsContainer.innerHTML = `
+                    <div class="text-center py-12 text-gray-400 flex flex-col items-center gap-3" id="empty-cart-message">
+                        <i class="fa-solid fa-box-open text-5xl"></i>
+                        <p>ยังไม่มีเครื่องดนตรีในตระกร้าขอใบเสนอราคา</p>
+                    </div>
+                `;
+                cartTotalElement.innerText = "฿0";
+                return;
+            }
+
+            // สร้าง HTML ของตระกร้าใหม่ทั้งหมด
+            cartItemsContainer.innerHTML = '';
+            let totalPrice = 0;
+
+            cart.forEach(item => {
+                const p = item.product;
+                const itemTotal = p.price * item.quantity;
+                totalPrice += itemTotal;
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = "flex items-center gap-4 bg-slate-50 p-4 rounded-xl border border-gray-150 relative";
+                itemDiv.innerHTML = `
+                    <img src="${p.image}" alt="${p.name}" class="w-16 h-16 object-contain bg-white p-1 rounded-lg border border-gray-200">
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-slate-900 text-sm line-clamp-1">${p.name}</h4>
+                        <p class="text-xs text-amber-600 font-bold mt-1">฿${p.price.toLocaleString()}</p>
+                        
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="changeQuantity(${p.id}, -1)" class="h-6 w-6 bg-gray-200 hover:bg-gray-300 rounded flex items-center justify-center text-slate-800 text-xs font-bold transition-colors">-</button>
+                            <span class="text-xs font-bold text-slate-800 px-2">${item.quantity}</span>
+                            <button onclick="changeQuantity(${p.id}, 1)" class="h-6 w-6 bg-gray-200 hover:bg-gray-300 rounded flex items-center justify-center text-slate-800 text-xs font-bold transition-colors">+</button>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${p.id})" class="absolute top-2 right-2 text-gray-400 hover:text-red-500 transition-colors">
+                        <i class="fa-solid fa-trash-can text-sm"></i>
+                    </button>
+                `;
+                cartItemsContainer.appendChild(itemDiv);
+            });
+
+            cartTotalElement.innerText = `฿${totalPrice.toLocaleString()}`;
+        }
+
+        // ปรับเปลี่ยนจำนวนสินค้าจากในตระกร้า
+        function changeQuantity(id, change) {
+            const item = cart.find(item => item.product.id === id);
+            if (!item) return;
+
+            item.quantity += change;
+            if (item.quantity <= 0) {
+                removeFromCart(id);
+            } else {
+                updateCartUI();
+            }
+        }
+
+        // ลบสินค้าออกเดี่ยว ๆ
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.product.id !== id);
+            updateCartUI();
+            showToast("ลบสินค้าออกจากตระกร้าแล้ว");
+        }
+
+        // สั่งซื้อ/ส่งคำขอราคา (จำลอง)
+        function checkoutCart() {
+            if (cart.length === 0) {
+                showToast("ไม่มีสินค้าในตระกร้าเพื่อทำการขอใบเสนอราคา");
+                return;
+            }
+            
+            // แสดงหน้าต่างสำเร็จแบบสมจริง
+            document.getElementById('success-title').innerText = "ส่งข้อขอใบเสนอราคาแล้ว!";
+            document.getElementById('success-body').innerText = `ระบบบันทึกรายการสินค้าของท่าน จำนวน ${cart.reduce((sum, item) => sum + item.quantity, 0)} ชิ้น เรียบร้อยแล้ว อาจารย์/ผู้ติดต่อจะได้รับการตอบกลับภายในวันทำการ`;
+            document.getElementById('success-modal').classList.remove('hidden');
+
+            // ล้างข้อมูลตระกร้า
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        // ฟอร์มติดต่อสอบถาม (Interactive Form)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            // แสดงหน้าต่างแจ้งเตือนสำเร็จ
+            document.getElementById('success-title').innerText = "ข้อความของท่านถูกส่งแล้ว!";
+            document.getElementById('success-body').innerText = "คุณ Joke Mhoo และทีมงานฝ่ายเทคนิคของร้านจะรีบติดต่อกลับเพื่อแจ้งรายละเอียดตามช่วงเวลาที่ท่านสะดวกครับ";
+            document.getElementById('success-modal').classList.remove('hidden');
+            
+            // ล้างข้อมูลฟอร์ม
+            document.getElementById('contactForm').reset();
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+        }
+
+        // สลับตอบคำถามถาม-ตอบ (Accordion FAQ)
+        function toggleFaq(num) {
+            const ans = document.getElementById(`faq-ans-${num}`);
+            const icon = document.getElementById(`faq-icon-${num}`);
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                ans.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // ระบบแจ้งเตือนผลลัพธ์ด่วน (Toast Message)
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toast-msg');
+            msg.innerText = message;
+            
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
